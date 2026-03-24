@@ -1,0 +1,29 @@
+{
+  "name": "whatsapp-impresiones-bot",
+  "version": "1.0.0",
+  "description": "Bot de WhatsApp para automatizar pedidos de impresión",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js --no-sandbox",
+    "dev": "nodemon index.js",
+    "fix-clientes": "node -e \"require('./src/clientes').repararClientesHistorico().then(console.log).catch(console.error)\"",
+    "healthcheck": "node -e \"const panel = require('./src/panel');console.log('Use /api/health from navegador o curl');\""
+  },
+  "dependencies": {
+    "fs-extra": "^11.2.0",
+    "node-cron": "^3.0.3",
+    "pdf-parse": "^1.1.1",
+    "pdf-to-printer": "^5.4.0",
+    "puppeteer": "^21.0.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "whatsapp-web.js": "^1.23.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
